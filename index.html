@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sega emulyatori</title>
+<style>
+  :root { --bg:#101c4a; --text:#ffffff; --accent:#ffd23f; }
+  * { box-sizing:border-box; }
+  body { margin:0; padding:16px; background:var(--bg); color:var(--text); font-family:system-ui,sans-serif; }
+  h1 { font-size:1.6rem; font-style:italic; margin:8px 0; }
+  p { line-height:1.5; max-width:60ch; }
+  label { display:block; padding:18px; text-align:center; background:var(--accent); color:var(--bg); font-weight:700; border-radius:6px; }
+  input { position:absolute; opacity:0; width:1px; height:1px; }
+  input:focus-visible + label { outline:3px solid var(--text); }
+  #screen { width:100%; max-width:720px; height:75vh; margin:0 auto; display:none; }
+</style>
+</head>
+<body>
+<div id="menu">
+  <h1>Sega Mega Drive</h1>
+  <p>O‘yin faylini tanlang (.bin, .md, .gen yoki .zip). Internet kerak bo‘ladi.</p>
+  <input type="file" id="rom" accept=".bin,.md,.gen,.smd,.zip">
+  <label for="rom">O‘yinni tanlash</label>
+</div>
+<div id="screen"><div id="game"></div></div>
+
+<script>
+  document.getElementById('rom').addEventListener('change', function () {
+    var file = this.files[0];
+    if (!file) return;
+    document.getElementById('menu').style.display = 'none';
+    document.getElementById('screen').style.display = 'block';
+
+    window.EJS_player = '#game';
+    window.EJS_core = 'segaMD';
+    window.EJS_gameUrl = file;
+    window.EJS_gameName = file.name.replace(/\.[^.]+$/, '');
+    window.EJS_pathtodata = 'https://cdn.emulatorjs.org/stable/data/';
+    window.EJS_startOnLoaded = true;
+
+    var s = document.createElement('script');
+    s.src = window.EJS_pathtodata + 'loader.js';
+    s.onerror = function () {
+      alert('Emulyator yuklanmadi. Internetni tekshirib, sahifani yangilang.');
+    };
+    document.body.appendChild(s);
+  });
+</script>
+</body>
+</html>
